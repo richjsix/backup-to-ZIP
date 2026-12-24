@@ -18,6 +18,9 @@ def backupToZip(folder):
         number = number + 1
 
     # TODO: Create the ZIP file.
+    print(f'Creating {zipFilename} . . .')
+    backupZip = zipfile.ZipFile(zipFilename, 'w')
+    
 
     # TODO: Walk the entire folder tree and compress the files in each folder.
     print('Done, added all chips to the Nacho Bowl')
