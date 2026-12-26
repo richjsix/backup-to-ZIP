@@ -23,6 +23,18 @@ def backupToZip(folder):
     
 
     # TODO: Walk the entire folder tree and compress the files in each folder.
+    for foldername,subfolers,filenames in os.walk(folder):
+        print(f'Adding files in {foldername}...')
+        # Add the current folder to the ZIP file.
+        backupZip.write(foldername)
+
+        # All the files in this folder to the ZIP file.
+        for filename in filenames:
+            newBase = os.path.basename(folder) + "_"
+            if filename.startswith(newBase) and filename.endswith('.zip'):
+                continue # dont back up the backup ZIP files
+            backupZip.write(os.path.join(foldername, filename))
+    backupZip.close()
     print('Done, added all chips to the Nacho Bowl')
 
 backupToZip('C:\\groundbeefnachosupreme')
